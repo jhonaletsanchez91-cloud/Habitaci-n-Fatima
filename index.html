@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Se Arriendan Habitaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 20px 16px 50px;
+  }
+
+  .section-label {
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: -12px;
+  }
+
+  /* ==============================
+     TARJETA CUADRADA 1:1
+  ============================== */
+  .card-square {
+    width: 100%;
+    max-width: 390px;
+    background: #0c0c0c;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #1e1e1e;
+    /* Padding fijo, sin aspect-ratio, para que el footer siempre entre */
+    padding: 22px 20px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-square::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 90%, rgba(180,140,60,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(180,140,60,0.10) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .gold-top {
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+  }
+
+  .corner { position:absolute; width:26px; height:26px; border-color:#c9a84c; border-style:solid; opacity:0.5; }
+  .tl { top:10px; left:10px; border-width:1px 0 0 1px; }
+  .tr { top:10px; right:10px; border-width:1px 1px 0 0; }
+  .bl { bottom:10px; left:10px; border-width:0 0 1px 1px; }
+  .br { bottom:10px; right:10px; border-width:0 1px 1px 0; }
+
+  .sq-body { position: relative; z-index: 2; }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.45);
+    background: rgba(201,168,76,0.08);
+    color: #c9a84c;
+    font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 3px 10px; margin-bottom: 10px;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    color: #f0ebe0; line-height: 1.0;
+    font-size: clamp(30px, 9vw, 44px);
+    margin-bottom: 5px;
+  }
+  .main-title .gold { color: #c9a84c; }
+
+  .sub-label {
+    font-size: 9px; letter-spacing: 3px; color: #666;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+
+  .gold-line {
+    width: 36px; height: 1px;
+    background: linear-gradient(90deg, #c9a84c, transparent);
+    margin-bottom: 14px;
+  }
+
+  .amenities-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 7px 10px; margin-bottom: 18px;
+  }
+
+  .am-item { display: flex; align-items: center; gap: 7px; color: #bfb8a8; font-size: 12px; font-weight: 300; }
+  .am-dot { width: 4px; height: 4px; border-radius: 50%; background: #c9a84c; flex-shrink: 0; }
+
+  /* FOOTER — número + botón en dos filas para que NUNCA se corten */
+  .sq-footer {
+    position: relative; z-index: 2;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .cta-label { font-size: 8px; letter-spacing: 2px; color: #666; text-transform: uppercase; margin-bottom: 3px; }
+
+  .phone-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #c9a84c; font-weight: 700; letter-spacing: 1px;
+  }
+
+  .wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 13px 0; border-radius: 3px;
+    text-decoration: none; width: 100%;
+  }
+
+  /* ==============================
+     TARJETA STORY 9:16
+  ============================== */
+  .card-story {
+    width: 100%; max-width: 390px;
+    background: #080808;
+    position: relative; overflow: hidden;
+    /* Layout fijo también */
+    padding: 26px 20px 22px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+
+  .story-glow-t {
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .story-glow-b {
+    position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 150px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .s-body { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+  .s-icon { font-size: 30px; margin-bottom: 7px; }
+  .s-eyebrow { font-size: 8px; letter-spacing: 4px; color: #c9a84c; text-transform: uppercase; margin-bottom: 9px; }
+
+  .s-title {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    color: #f0ebe0; line-height: 1.0;
+    font-size: clamp(28px, 8.5vw, 42px);
+    margin-bottom: 3px;
+  }
+  .s-title .gold { color: #c9a84c; display: block; }
+
+  .s-sub { font-size: 8px; letter-spacing: 3px; color: #555; text-transform: uppercase; margin-bottom: 14px; }
+
+  .s-divider {
+    width: 80%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+    margin-bottom: 12px;
+  }
+
+  .s-hook { font-size: 12px; color: #b0a898; font-style: italic; line-height: 1.6; margin-bottom: 14px; }
+
+  .s-list { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+
+  .s-row {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 8px 14px; text-align: left;
+  }
+  .s-row-icon { font-size: 14px; width: 20px; text-align: center; flex-shrink: 0; }
+  .s-row-text { font-size: 12px; color: #c0b8a8; }
+
+  /* STORY FOOTER — también en columna */
+  .s-footer {
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .s-cta-lbl { font-size: 8px; letter-spacing: 2px; color: #666; text-transform: uppercase; margin-bottom: 4px; }
+
+  .s-phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #c9a84c; font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+
+  .s-wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff; font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 14px; border-radius: 3px;
+    text-decoration: none; width: 100%;
+  }
+
+  /* ==============================
+     CAPTION
+  ============================== */
+  .caption-card {
+    width: 100%; max-width: 390px;
+    background: #0c0c0c;
+    border-left: 2px solid #c9a84c;
+    padding: 20px;
+  }
+  .cap-title {
+    font-family: 'Playfair Display', serif;
+    color: #c9a84c; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .cap-body { font-size: 13px; line-height: 1.85; color: #999; white-space: pre-line; }
+  .cap-body strong { color: #c9a84c; }
+  .cap-tags { margin-top: 14px; font-size: 11px; color: #444; line-height: 1.9; }
+</style>
+</head>
+<body>
+
+<p class="section-label">🎓 Ideal para universitarios · Manizales</p>
+
+<!-- SQUARE -->
+<div class="card-square">
+  <div class="gold-top"></div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="sq-body">
+    <div class="badge">Disponible Ahora</div>
+    <div class="main-title">SE<br>ARRIENDAN<br><span class="gold">HABITACIONES</span></div>
+    <div class="sub-label">Todo incluido · Manizales</div>
+    <div class="gold-line"></div>
+    <div class="amenities-grid">
+      <div class="am-item"><div class="am-dot"></div>Agua caliente</div>
+      <div class="am-item"><div class="am-dot"></div>Luz incluida</div>
+      <div class="am-item"><div class="am-dot"></div>Gas incluido</div>
+      <div class="am-item"><div class="am-dot"></div>Internet WiFi</div>
+      <div class="am-item"><div class="am-dot"></div>Zona de ropas</div>
+      <div class="am-item"><div class="am-dot"></div>Lavadora</div>
+      <div class="am-item"><div class="am-dot"></div>Nevera</div>
+      <div class="am-item"><div class="am-dot"></div>Cámaras 24/7</div>
+    </div>
+  </div>
+
+  <div class="sq-footer">
+    <div class="footer-top">
+      <div>
+        <div class="cta-label">Escríbenos hoy</div>
+        <div class="phone-num">315 404 6275</div>
+      </div>
+    </div>
+    <a class="wa-btn"
+       href="https://wa.me/573154046275?text=Hola%2C%20me%20interesa%20una%20habitaci%C3%B3n.%20%C2%BFTienen%20disponibilidad%3F"
+       target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      💬 Quiero información
+    </a>
+  </div>
+</div>
+
+
+<p class="section-label">📱 Comparte este estado con tus contactos</p>
+
+<!-- STORY -->
+<div class="card-story">
+  <div class="story-glow-t"></div>
+  <div class="story-glow-b"></div>
+  <div class="s-body">
+    <div class="s-icon">🏠</div>
+    <div class="s-eyebrow">Manizales · Disponible ya</div>
+    <div class="s-title">SE ARRIENDAN<span class="gold">HABITACIONES</span></div>
+    <div class="s-sub">Todo incluido · Sin complicaciones</div>
+    <div class="s-divider"></div>
+    <div class="s-hook">"Llega, instálate y listo.<br>Aquí ya está todo."</div>
+    <div class="s-list">
+      <div class="s-row"><span class="s-row-icon">🚿</span><span class="s-row-text">Agua caliente + Gas + Luz</span></div>
+      <div class="s-row"><span class="s-row-icon">📶</span><span class="s-row-text">Internet WiFi incluido</span></div>
+      <div class="s-row"><span class="s-row-icon">🧺</span><span class="s-row-text">Lavadora + Zona de ropas</span></div>
+      <div class="s-row"><span class="s-row-icon">❄️</span><span class="s-row-text">Nevera incluida</span></div>
+      <div class="s-row"><span class="s-row-icon">📷</span><span class="s-row-text">Cámaras de seguridad 24/7</span></div>
+    </div>
+
+    <div class="s-footer">
+      <div class="s-cta-lbl">Escríbenos por WhatsApp</div>
+      <div class="s-phone">315 404 6275</div>
+      <a class="s-wa-btn"
+         href="https://wa.me/573154046275?text=Hola%2C%20me%20interesa%20una%20habitaci%C3%B3n.%20%C2%BFTienen%20disponibilidad%3F"
+         target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        💬 Quiero información
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<p class="section-label">✍️ Copia este texto para tu publicación</p>
+
+<div class="caption-card">
+  <div class="cap-title">📝 Caption — Facebook / Instagram</div>
+  <div class="cap-body">🏠 <strong>¿Buscas habitación en Manizales?</strong>
+Aquí la encontraste 👇
+
+✅ Agua caliente · Luz · Gas · Internet
+✅ Lavadora · Nevera · Zona de ropas
+✅ Cámaras de seguridad 24/7
+✅ <strong>TODO incluido en el arriendo</strong>
+
+Sin líos, sin sorpresas al final del mes.
+📦 Solo llega con tus cosas.
+
+📲 <strong>315 404 6275</strong> (WhatsApp)
+¡Cupos limitados — consulta hoy!</div>
+  <div class="cap-tags">#HabitacionesManizales #ArriendoManizales #HabitacionEstudiantes #TodoIncluido #ManizalesVivienda #ArriendoColombia</div>
+</div>
+
+</body>
+</html>
